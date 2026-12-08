@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Number Factory</title>
+  </head>
+  <body>
+    <div class="app">
+      <section class="win" aria-label="Number Factory">
+        <header class="tbar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="title">NUMBER FACTORY</span>
+          <span class="order" id="orderLbl">LOADING…</span>
+          <button class="ibtn" id="mute" type="button" aria-label="Sound on" aria-pressed="false"></button>
+          <button class="ibtn" id="help" type="button" aria-label="How to play"><span data-ico="help"></span></button>
+        </header>
+        <div class="subbar" id="subbar">
+          <span class="dish" id="dish"></span>
+          <span id="chips" style="display: contents"></span>
+        </div>
+        <main class="boardwrap" id="boardwrap">
+          <svg id="board" role="application" aria-label="Wiring board. Drag blocks from the pantry shelf and connect their dots."></svg>
+          <div class="dialog" id="dialog" role="alertdialog" aria-labelledby="dlgTitle" hidden>
+            <div class="dtbar"><span id="dlgTitle">ERROR</span><i></i></div>
+            <div class="dbody">
+              <p id="dlgText"></p>
+              <div class="btns" id="dlgBtns"></div>
+            </div>
+          </div>
+        </main>
+        <footer class="bar">
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+          <div class="tools">
+            <button class="tool" id="make" type="button" aria-label="Level maker: build your own level"><span data-ico="pencil"></span><span>MAKE</span></button>
+            <button class="tool" id="hint" type="button" aria-label="Hint"><span data-ico="bulb"></span><span>HINT</span></button>
+            <button class="tool" id="trash" type="button" aria-label="Trash: clear the board. Drop a block here to throw it away."><span data-ico="trash"></span><span>TRASH</span></button>
+            <button class="cook" id="cook" type="button" aria-label="Cook"><span data-ico="pot"></span><span class="lbl">COOK</span></button>
+          </div>
+        </footer>
+        <section class="sheet" id="sheet" hidden></section>
+      </section>
+    </div>
+    <script type="module" src="game.ts"></script>
+  </body>
+</html>

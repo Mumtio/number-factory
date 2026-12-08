@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Number Factory: start here</title>
+  </head>
+  <body class="hub">
+    <svg class="hb-clouds" id="hbClouds" viewBox="0 0 480 120" preserveAspectRatio="xMidYMin slice" shape-rendering="crispEdges" aria-hidden="true"></svg>
+    <svg class="hb-hills" id="hbHills" viewBox="0 0 480 90" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true"></svg>
+    <main class="hb">
+      <header class="hb-head">
+        <h1 class="hb-title"><span class="t1">Number</span> <span class="t2">Factory</span></h1>
+        <p class="hb-tag">wire the blocks · cook the number</p>
+      </header>
+      <div class="hb-grid">
+        <section class="hb-card hb-today" aria-labelledby="hbTodayK">
+          <p class="hb-k" id="hbTodayK">TODAY’S ORDER<span id="hbDate"></span></p>
+          <div class="hb-thumb">
+            <svg id="hbStage" viewBox="-20 -34 352 218" preserveAspectRatio="xMidYMax meet" shape-rendering="crispEdges" role="img" aria-label="Today’s order"></svg>
+            <span class="hb-badge" id="hbLevel" hidden></span>
+          </div>
+          <h2 class="hb-name" id="hbName">Warming up…</h2>
+          <p class="hb-plays" id="hbPlays">&nbsp;</p>
+          <button class="btn mint big hb-go" id="hbGo" type="button">LET’S COOK</button>
+        </section>
+        <section class="hb-card hb-feat" aria-labelledby="hbFeatK">
+          <p class="hb-k" id="hbFeatK">FEATURED PICKS</p>
+          <ul class="hb-list" id="hbFeat"><li class="hb-empty">Nothing posted yet. Build the first one.</li></ul>
+        </section>
+      </div>
+      <nav class="hb-nav" aria-label="More">
+        <button class="btn paper" id="hbBrowse" type="button">Browse</button>
+        <button class="btn paper" id="hbRandom" type="button">Random</button>
+        <button class="btn butter" id="hbCreate" type="button">Create</button>
+        <button class="btn paper" id="hbHelp" type="button">How to play</button>
+      </nav>
+    </main>
+    <script type="module" src="hub.ts"></script>
+  </body>
+</html>

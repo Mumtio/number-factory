@@ -1,0 +1,51 @@
+.splash { overflow: hidden; touch-action: pan-x pan-y; }
+.sp { height: 100%; display: flex; flex-direction: column; }
+
+/* Sky: four flat pixel bands, drifting clouds, the title, hills, and the stall scene standing on the boardwalk edge. */
+.sp-sky {
+  position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center;
+  background: linear-gradient(180deg, #a9d4e8 0 25%, #bfe0ee 25% 50%, #d3e9f2 50% 75%, #e4f1f5 75% 100%);
+}
+.sp-clouds { position: absolute; top: 0; left: 0; width: 100%; height: 45%; animation: drift 60s linear infinite alternate; }
+.sp-hills { position: absolute; left: 0; bottom: 0; width: 100%; height: 34%; }
+.sp-title {
+  position: relative; z-index: 1; margin: 18px 12px 0; text-align: center;
+  display: flex; flex-direction: column; align-items: center; line-height: .92;
+  font-family: var(--pixel); font-weight: 400; letter-spacing: .02em;
+}
+.sp-title span { -webkit-text-stroke: 8px var(--ink); paint-order: stroke fill; text-shadow: 0 8px 0 var(--ink); }
+.t1 { font-size: clamp(46px, 14.9vw, 83px); color: var(--gold); }
+.t2 { font-size: clamp(46px, 14.9vw, 83px); color: var(--cream); margin-top: 2px; }
+.sp-stage { position: relative; z-index: 1; margin-top: auto; width: min(420px, 92%); max-height: 58%; display: block; }
+
+/* Boardwalk: the call to action. */
+.sp-walk {
+  flex: none; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px 16px 18px; text-align: center;
+  background:
+    linear-gradient(var(--ink) 0 6px, var(--wood-l) 6px 10px, transparent 10px),
+    repeating-linear-gradient(180deg, transparent 0 27px, rgba(185, 138, 96, .55) 27px 30px),
+    var(--wood);
+}
+.sp-line { margin: 4px 0 0; font: 400 22px var(--pixel); color: var(--ink); }
+.sp-go {
+  appearance: none; cursor: pointer; border: 0; border-radius: 0; margin: 4px;
+  font: 400 22px var(--pixel); letter-spacing: .06em; color: var(--ink);
+  padding: 12px 30px; background: var(--gold);
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, .5), inset 0 -4px 0 rgba(58, 36, 64, .2), var(--pxb), 0 8px 0 0 var(--ink);
+}
+.sp-go:hover { background: #f6d18a; }
+.sp-go:active { transform: translateY(4px); box-shadow: var(--pxb), 0 4px 0 0 var(--ink); }
+.sp-go:focus-visible { outline: 4px solid #fff; outline-offset: 8px; }
+
+@keyframes drift { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
+@media (max-height: 420px) {
+  .sp-title { margin-top: 10px; }
+  .t1, .t2 { font-size: 45px; }
+  .sp-walk { gap: 8px; padding: 12px; }
+  .sp-line { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sp-clouds { animation: none; } }
+.sp-make { appearance: none; background: none; border: 0; cursor: pointer; font: 400 17px var(--pixel); letter-spacing: .04em; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; padding: 2px 8px; margin-top: -4px; }
+.sp-make:hover { color: #7a4f6e; }
+.sp-make:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "number-factory",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "entry": "splash.html",
+        "height": "tall",
+        "styles": {
+          "backgroundColor": "#7cc6f2ff",
+          "backgroundColorDark": "#7cc6f2ff"
+        }
+      },
+      "game": {
+        "entry": "game.html"
+      },
+      "hub": {
+        "entry": "hub.html",
+        "height": "tall",
+        "styles": {
+          "backgroundColor": "#a9d4e8ff",
+          "backgroundColorDark": "#a9d4e8ff"
+        }
+      },
+      "browse": {
+        "entry": "browse.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "permissions": {
+    "redis": true,
+    "reddit": {
+      "enable": true,
+      "asUser": [
+        "SUBMIT_COMMENT",
+        "SUBMIT_POST",
+        "SUBSCRIBE_TO_SUBREDDIT"
+      ]
+    }
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Number Factory: post today's order",
+        "description": "Posts today's daily order if it is not up yet",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      },
+      {
+        "label": "Number Factory: post the community hub",
+        "description": "Posts a pinned hub with today's order, featured levels, browse, random, create and how to play",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/hub-create"
+      },
+      {
+        "label": "Number Factory: post 10 starter levels",
+        "description": "Posts ten ready-made levels once, so Browse and Random have levels to serve",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/seed-levels"
+      }
+    ]
+  },
+  "scheduler": {
+    "tasks": {
+      "daily-order": {
+        "endpoint": "/internal/cron/daily-order",
+        "cron": "5 * * * *"
+      }
+    }
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install",
+    "onAppUpgrade": "/internal/triggers/on-app-upgrade"
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "dev": {
+    "subreddit": "number_factory_dev"
+  }
+}

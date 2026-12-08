@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/client/style.css"
+        ],
+        "createdAt": "2026-12-06T18:14:00.274Z",
+        "reason": "Claude triage: .dtbar border-bottom is the title-bar divider of the retro window chrome carried over from the user's prototype (Noodle Number Club.html), not an accent stripe"
+      }
+    ]
+  }
+}
